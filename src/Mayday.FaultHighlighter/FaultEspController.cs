@@ -61,6 +61,9 @@ namespace Mayday.FaultHighlighter
                 _enabled = !_enabled;
                 _cfg.Enabled.Value = _enabled;
                 _rawConfig.Save();
+                var gsNow = GameState.Instance;
+                var camNow = ResolveCamera();
+                _log.Info($"Toggle ESP -> enabled={_enabled}, inGameplay={UIState.InGameplay}, anyModal={UIState.AnyModal}, phase={(gsNow != null ? gsNow.Phase.ToString() : "null")}, cam={(camNow != null ? camNow.name : "null")}, targets={_targets.Count}");
             }
 
             if (ModInput.WasKeyPressedThisFrame(_cfg.CriticalOnlyKey.Value))
@@ -118,11 +121,31 @@ namespace Mayday.FaultHighlighter
                 return false;
 
             inFlight = gs.Phase == GamePhase.Flight;
-            if (!inFlight && !(gs.Phase == GamePhase.Ground && _cfg.ShowOnGround.Value))
+            bool onGround = gs.Phase == GamePhase.Ground || gs.Phase == GamePhase.PreShift;
+            if (!inFlight && !(onGround && _cfg.ShowOnGround.Value))
                 return false;
 
-            cam = Camera.main;
+            cam = ResolveCamera();
             return cam != null;
+        }
+
+        private static Camera ResolveCamera()
+        {
+            var cam = Camera.main;
+            if (cam != null && cam.isActiveAndEnabled)
+                return cam;
+
+            var all = Camera.allCameras;
+            if (all != null)
+            {
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] != null && all[i].isActiveAndEnabled)
+                        return all[i];
+                }
+            }
+
+            return cam;
         }
 
         private void EnsureUi()

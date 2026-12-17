@@ -75,6 +75,8 @@ namespace Mayday.CabinTriageHUD
                 _visible = !_visible;
                 _cfg.Enabled.Value = _visible;
                 _rawConfig.Save();
+                var gsNow = GameState.Instance;
+                _log.Info($"Toggle HUD -> visible={_visible}, inGameplay={UIState.InGameplay}, anyModal={UIState.AnyModal}, phase={(gsNow != null ? gsNow.Phase.ToString() : "null")}, items={_items.Count}");
             }
 
             if (ModInput.WasKeyPressedThisFrame(_cfg.CollapseKey.Value))
@@ -83,6 +85,7 @@ namespace Mayday.CabinTriageHUD
                 _cfg.StartCollapsed.Value = _collapsed;
                 _rawConfig.Save();
                 _nextPollAt = 0f;
+                _log.Info($"Fold HUD -> collapsed={_collapsed}");
             }
 
             if (!ShouldRenderNow())
@@ -142,7 +145,7 @@ namespace Mayday.CabinTriageHUD
             if (gs.Phase == GamePhase.Flight)
                 return true;
 
-            if (gs.Phase == GamePhase.Ground && _cfg.ShowOnGround.Value)
+            if ((gs.Phase == GamePhase.Ground || gs.Phase == GamePhase.PreShift) && _cfg.ShowOnGround.Value)
                 return true;
 
             return false;

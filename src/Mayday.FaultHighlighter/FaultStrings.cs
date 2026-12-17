@@ -108,7 +108,10 @@ namespace Mayday.FaultHighlighter
         }
 
         public static string ElecBlaze(bool zh) => zh ? "电气箱着火!" : "Elec Panel Fire!";
-        public static string ElecTripped(bool zh) => zh ? "电气面板跳闸/缺件" : "Elec Panel Fault";
+        public static string ElecTripped(bool zh, int count) =>
+            count > 1
+                ? (zh ? $"电气面板故障 ({count})" : $"Elec Panel Fault ({count})")
+                : (zh ? "电气面板跳闸/缺件" : "Elec Panel Fault");
         public static string ElecBattery(bool zh) => zh ? "电气箱电池异常" : "Panel Battery";
         public static string ApFault(bool zh) => zh ? "自动驾驶模块故障" : "Autopilot Fault";
         public static string NavBroken(bool zh) => zh ? "导航屏幕故障" : "Nav Screen Broken";

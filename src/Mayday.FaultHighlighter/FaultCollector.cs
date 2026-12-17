@@ -419,14 +419,14 @@ namespace Mayday.FaultHighlighter
                         Color = ColCritical
                     });
                 }
-                else if (elec.PanelTripBits != 0 || elec.PartsOutBits != 0)
+                else if (elec.PanelTripBits != 0 || elec.PartsOutBits != 0 || elec.ActiveCount > 0)
                 {
                     results.Add(new FaultTarget
                     {
                         Severity = FaultSeverity.High,
                         WorldPos = panelPos,
                         Tag = FaultStrings.TagElec(zh),
-                        Title = FaultStrings.ElecTripped(zh),
+                        Title = FaultStrings.ElecTripped(zh, elec.ActiveCount),
                         Color = ColHigh
                     });
                 }
