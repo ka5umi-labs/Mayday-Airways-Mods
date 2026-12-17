@@ -1,0 +1,16 @@
+# Build outputs
+bin/
+obj/
+dist/
+artifacts/
+
+# IDE & user-local overrides
+.vs/
+.idea/
+*.user
+*.suo
+Directory.Build.user.props
+
+# OS junk
+.DS_Store
+Thumbs.db
