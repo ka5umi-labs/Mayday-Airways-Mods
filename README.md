@@ -11,8 +11,8 @@
 
 | 模组 | 定位 | 端要求 | 状态 |
 | --- | --- | --- | --- |
-| `Mayday.CabinTriageHUD` | 客舱待办与危机看板（乘客需求、烤炉/热水/咖啡、厕所堵塞、明火/舱门/破洞/脏污排序） | 纯客户端 | MVP 已实现 |
-| `Mayday.FaultHighlighter` | 机身故障 3D 屏幕投影高亮 + 离屏方向箭头 + 距离标尺 | 纯客户端 | 计划中 |
+| `Mayday.CabinTriageHUD` | 客舱待办与危机看板（乘客需求、烤炉/热水/咖啡、厕所堵塞、明火/舱门/破洞/脏污排序） | 纯客户端 | v1.0.0 已编译 |
+| `Mayday.FaultHighlighter` | 机身故障 3D 屏幕投影高亮 + 离屏方向箭头 + 距离标尺 | 纯客户端 | v1.0.0 已编译 |
 | `Mayday.TetherSafetyGuard` | 未系安全绳靠近外门/机翼出口警示与防呆拦截 | 纯客户端 | 计划中 |
 | `Mayday.SmartShoppingList` | 机场超市库存对照表（机舱现货 vs 购物车 vs 目标差额） | 纯客户端 | 计划中 |
 | `Mayday.SoloDuoRebalance` | 按房间实时人数自动缩放 8 通道难度倍率 | 仅房主 | 计划中 |

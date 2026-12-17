@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mayday.FaultHighlighter</AssemblyName>
+    <RootNamespace>Mayday.FaultHighlighter</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Mayday Airways - Fault Highlighter (3D ESP)</Product>
+    <Description>Through-wall 3D fault markers, distance readouts, and off-screen directional arrows for aircraft maintenance in Mayday Airways (Client-side).</Description>
+  </PropertyGroup>
+
+  <!-- Compile shared helpers directly into this mod DLL (zero external dependency for players) -->
+  <ItemGroup>
+    <Compile Include="..\Mayday.Common\**\*.cs" LinkBase="Common" />
+  </ItemGroup>
+</Project>
