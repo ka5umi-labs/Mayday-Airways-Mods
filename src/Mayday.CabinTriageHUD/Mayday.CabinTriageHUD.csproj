@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mayday.CabinTriageHUD</AssemblyName>
+    <RootNamespace>Mayday.CabinTriageHUD</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Mayday Airways - Cabin Triage HUD</Product>
+    <Description>Compact real-time cabin triage &amp; emergency priority HUD for Mayday Airways (Client-side).</Description>
+  </PropertyGroup>
+
+  <!-- Compile shared helpers directly into this mod DLL (zero external dependency for players) -->
+  <ItemGroup>
+    <Compile Include="..\Mayday.Common\**\*.cs" LinkBase="Common" />
+  </ItemGroup>
+</Project>
