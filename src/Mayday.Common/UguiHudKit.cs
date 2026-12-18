@@ -15,6 +15,25 @@ namespace Mayday.Mods.Common
 
             try
             {
+                if (Mayday.UI.UIFonts.TmpReady && Mayday.UI.UIFonts.Body != null)
+                {
+                    _cachedFont = Mayday.UI.UIFonts.Body;
+                    return _cachedFont;
+                }
+
+                if (Mayday.UI.UIFonts.Display != null)
+                {
+                    _cachedFont = Mayday.UI.UIFonts.Display;
+                    return _cachedFont;
+                }
+            }
+            catch
+            {
+                // Fallback if UIFonts is not initialized yet.
+            }
+
+            try
+            {
                 if (TMP_Settings.defaultFontAsset != null)
                 {
                     _cachedFont = TMP_Settings.defaultFontAsset;
@@ -38,6 +57,7 @@ namespace Mayday.Mods.Common
         public static Canvas CreateOverlayCanvas(string name, int sortingOrder = 500)
         {
             var go = new GameObject(name);
+            go.layer = 5;
             Object.DontDestroyOnLoad(go);
 
             var canvas = go.AddComponent<Canvas>();

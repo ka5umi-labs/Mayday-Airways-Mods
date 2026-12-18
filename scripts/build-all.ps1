@@ -37,12 +37,25 @@ if ($projects.Count -eq 0) {
     throw "No .csproj files matched under src/."
 }
 
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 function New-CleanZip {
     param([string]$SourceDir, [string]$DestZip)
     if (Test-Path $DestZip) { Remove-Item -Force $DestZip }
-    [System.IO.Compression.ZipFile]::CreateFromDirectory($SourceDir, $DestZip)
+    $basePath = (Resolve-Path $SourceDir).Path.TrimEnd('\', '/')
+    $archive = [System.IO.Compression.ZipFile]::Open($DestZip, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($file in (Get-ChildItem -Path $basePath -File -Recurse)) {
+            $rel = $file.FullName.Substring($basePath.Length + 1).Replace('\', '/')
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive, $file.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal
+            ) | Out-Null
+        }
+    }
+    finally {
+        $archive.Dispose()
+    }
 }
 
 foreach ($proj in $projects) {
