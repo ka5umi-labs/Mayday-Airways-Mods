@@ -1,0 +1,31 @@
+name: "Feature Request / 功能建议或新模组点子"
+description: "Suggest an improvement to an existing mod or propose a new mod / 提功能改进或新模组想法"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: mod
+    attributes:
+      label: "Target Mod / 目标模组"
+      options:
+        - "Cabin Triage HUD (客舱危机看板)"
+        - "Fault Highlighter (机身故障 3D 高亮)"
+        - "New Mod Idea (新模组建议)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Pain Point / 痛点与使用场景"
+      placeholder: "What problem in Mayday Airways are you trying to solve?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed Solution / 期望效果"
+      placeholder: "Describe how you would like this feature or mod to behave."
+    validations:
+      required: true

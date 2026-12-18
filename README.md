@@ -1,47 +1,69 @@
-# Mayday Airways Mods Monorepo
+# Mayday Airways Mods (`ka5umi-labs`)
 
-面向 **Mayday Airways（正式版 Unity 6.3 / Mono）** 的模组开发仓库，采用**单套核心代码 + 双加载器编译架构**，一次构建同时产出：
+Open-source client-side & co-op Quality-of-Life mod collection for **Mayday Airways** (Unity 6.3 / Mono), built with a **single-codebase dual-loader architecture** that compiles every mod for both **BepInEx 5** and **MelonLoader 0.7.3 (`Mayday-MOD-Manager`)** simultaneously.
 
-- **BepInEx 5 版**（`dist/<Mod>-v<Ver>-BepInEx5.zip`，面向 Nexus 主流 BepInEx 玩家）
-- **MelonLoader 0.7.3 / Mayday-MOD-Manager 版**（`dist/<Mod>-v<Ver>-MelonLoader.maydaymod`，支持一键导入管理器或直接解压至 `Mods/`）
+面向 **Mayday Airways（正式版 Unity 6.3 / Mono）** 的开源模组开发仓库，采用**一套核心源码 + 双加载器编译架构**，一次构建同时产出 **BepInEx 5 (`.zip`)** 与 **MelonLoader / Mayday-MOD-Manager (`.maydaymod` & `.zip`)** 安装包。
 
-> 共享代码（`src/Mayday.Common/`）在编译期直接打入各个模组 DLL，**玩家无需安装额外前置核心库**。
+> Shared helpers (`src/Mayday.Common/`) are compiled directly into each mod assembly — **zero extra dependency DLLs for players**.
 
-## 模组目录与路线图
+---
 
-| 模组 | 定位 | 端要求 | 状态 |
-| --- | --- | --- | --- |
-| `Mayday.CabinTriageHUD` | 客舱待办与危机看板（乘客需求、烤炉/热水/咖啡、厕所堵塞、明火/舱门/破洞/脏污排序） | 纯客户端 | v1.0.0 已编译 |
-| `Mayday.FaultHighlighter` | 机身故障 3D 屏幕投影高亮 + 离屏方向箭头 + 距离标尺 | 纯客户端 | v1.0.0 已编译 |
-| `Mayday.TetherSafetyGuard` | 未系安全绳靠近外门/机翼出口警示与防呆拦截 | 纯客户端 | 计划中 |
-| `Mayday.SmartShoppingList` | 机场超市库存对照表（机舱现货 vs 购物车 vs 目标差额） | 纯客户端 | 计划中 |
-| `Mayday.SoloDuoRebalance` | 按房间实时人数自动缩放 8 通道难度倍率 | 仅房主 | 计划中 |
-| `Mayday.CustomLiveries` | 本地 PNG 机身涂装 / 客舱海报热加载器 | 纯客户端（后续扩展双端） | 计划中 |
+## Mods & Roadmap / 模组清单与路线图
 
-逆向摸底详情见 [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md)。
+| Mod | Description / 说明 | Scope / 端要求 | Hotkeys / 默认热键 | Status |
+| --- | --- | --- | --- | --- |
+| [`Mayday.CabinTriageHUD`](src/Mayday.CabinTriageHUD) | Collapsible real-time cabin triage & crisis HUD (fires, loose doors, breaches, galley timers, toilet clogs, passenger requests, messes) / 客舱待办与危机看板 | Client-side / 纯客户端 | `F6` 显隐, `F11` 折叠 | **v1.0.0** |
+| [`Mayday.FaultHighlighter`](src/Mayday.FaultHighlighter) | Through-wall 3D fault markers, live distance readouts, and off-screen directional arrows / 机身故障 3D 透视高亮 | Client-side / 纯客户端 | `F5` 开关 | **v1.0.0** |
+| `Mayday.TetherSafetyGuard` | Warning / safety guard when stepping onto wings without a tether / 未挂安全绳警示与防呆 | Client-side / 纯客户端 | — | Planned |
+| `Mayday.SmartShoppingList` | Supermarket stock vs. aircraft inventory & target deficit overlay / 机场超市库存对照表 | Client-side / 纯客户端 | — | Planned |
+| `Mayday.SoloDuoRebalance` | Dynamic 8-channel difficulty scaling based on lobby player count / 人数动态难度平衡 | Host-only / 仅房主 | — | Planned |
+| `Mayday.CustomLiveries` | Local PNG aircraft livery & cabin poster loader / 自定义涂装与海报加载器 | Client-side / 纯客户端 | — | Planned |
 
-## 快速构建与本地测试
+See [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md) for game architecture & Mirror `[SyncVar]` notes.
 
-1. 确保已安装 **.NET 8 SDK** 或 **.NET 10 SDK**。
-2. 如游戏目录不是 `F:\SteamLibrary\steamapps\common\Mayday Airways`，可在根目录新建 `Directory.Build.user.props` 覆盖 `GameDir`：
-   ```xml
-   <Project>
-     <PropertyGroup>
-       <GameDir>你的游戏安装目录</GameDir>
-     </PropertyGroup>
-   </Project>
-   ```
-3. 一键构建双端发布包：
-   ```powershell
-   .\scripts\build-all.ps1
-   ```
-   构建并直接部署到本机 `Mayday-MOD-Manager`（MelonLoader）目录测试：
-   ```powershell
-   .\scripts\build-all.ps1 -DeployMelon
-   ```
-4. 本机无损切换 MelonLoader / BepInEx 5（无需卸载）：
-   ```powershell
-   .\scripts\switch-loader.ps1 -Mode Status
-   .\scripts\switch-loader.ps1 -Mode MelonLoader
-   .\scripts\switch-loader.ps1 -Mode BepInEx5
-   ```
+---
+
+## Building from Source / 从源码构建
+
+### Prerequisites
+- **.NET 8 SDK** or **.NET 10 SDK**
+- Steam release copy of **Mayday Airways** (Mono build)
+
+### Configure Local Game Path (Optional)
+If your game is not installed at `F:\SteamLibrary\steamapps\common\Mayday Airways`, create a gitignored `Directory.Build.user.props` in the repository root:
+
+```xml
+<Project>
+  <PropertyGroup>
+    <GameDir>C:\Path\To\Mayday Airways</GameDir>
+  </PropertyGroup>
+</Project>
+```
+
+### Build & Package Both Loaders
+```powershell
+# Build & package all mods into dist/ (BepInEx5 .zip + MelonLoader .zip & .maydaymod)
+.\scripts\build-all.ps1
+
+# Build a single mod only
+.\scripts\build-all.ps1 -Project CabinTriageHUD
+
+# Build and deploy directly into local game folder for testing
+.\scripts\build-all.ps1 -DeployMelon
+.\scripts\build-all.ps1 -DeployBepInEx
+```
+
+### Switch Local Loader Without Uninstalling
+```powershell
+.\scripts\switch-loader.ps1 -Mode Status
+.\scripts\switch-loader.ps1 -Mode MelonLoader
+.\scripts\switch-loader.ps1 -Mode BepInEx5
+```
+
+---
+
+## Feedback & Bug Reports / 反馈与报 Bug
+Please open an issue using the structured templates under the **[Issues](../../issues)** tab and attach relevant logs (`BepInEx/LogOutput.log` or `MelonLoader/Latest.log`).
+
+## License
+[MIT](LICENSE)

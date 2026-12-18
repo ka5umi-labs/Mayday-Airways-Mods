@@ -1,0 +1,66 @@
+name: "Bug Report / 问题反馈"
+description: "Report a bug, crash, UI glitch, or desync issue / 反馈 Bug、报错、界面遮挡或联机同步问题"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: mod
+    attributes:
+      label: "Affected Mod / 涉及模组"
+      options:
+        - "Cabin Triage HUD (客舱危机看板)"
+        - "Fault Highlighter (机身故障 3D 高亮)"
+        - "Multiple / Build Script (多模组或构建脚本)"
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: "Mod Version / 模组版本"
+      placeholder: "e.g. v1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: loader
+    attributes:
+      label: "Mod Loader / 加载器"
+      options:
+        - "BepInEx 5"
+        - "MelonLoader 0.7.3 (Mayday Mod Manager)"
+        - "MelonLoader 0.7.3 (Manual / 手动安装)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: "Session Mode / 游玩模式"
+      options:
+        - "Single-player / 单人"
+        - "Multiplayer Host / 联机房主"
+        - "Multiplayer Client / 联机客机"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened? / 问题描述与复现步骤"
+      description: "Describe what went wrong and how to reproduce it. Screenshots are very helpful!"
+      placeholder: |
+        1. Enter flight / ground phase...
+        2. Triggered ...
+        3. Observed ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Relevant Logs / 日志内容（选填但强烈建议）"
+      description: "Paste errors from `BepInEx/LogOutput.log` or `MelonLoader/Latest.log`."
+      render: text
+    validations:
+      required: false
