@@ -347,6 +347,15 @@ namespace Mayday.CabinTriageHUD
             float ox = _cfg.OffsetX.Value;
             float oy = _cfg.OffsetY.Value;
 
+            // On Ground / PreShift, the vanilla Day + Money card occupies TopRight (~124px tall).
+            // Automatically shift downward below it, then glide back up in Flight once Money hides.
+            var gs = GameState.Instance;
+            bool groundTopRightAvoid = anchor.Equals("TopRight", StringComparison.OrdinalIgnoreCase)
+                && gs != null
+                && gs.Phase != GamePhase.Flight;
+            if (groundTopRightAvoid)
+                oy += 126f;
+
             if (anchor.Equals("TopLeft", StringComparison.OrdinalIgnoreCase))
             {
                 _rootPanel.anchorMin = new Vector2(0f, 1f);

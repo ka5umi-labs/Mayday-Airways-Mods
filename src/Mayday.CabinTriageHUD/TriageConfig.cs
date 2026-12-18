@@ -30,7 +30,7 @@ namespace Mayday.CabinTriageHUD
             Enabled = cfg.Bind("General", "Enabled", true, "Show or hide the Cabin Triage HUD.");
             StartCollapsed = cfg.Bind("General", "StartCollapsed", false, "Start in compact collapsed badge mode.");
             ToggleHudKey = cfg.Bind("General", "ToggleHudKey", "F6", "Key to toggle HUD visibility (Unity InputSystem Key name, e.g. F6).");
-            CollapseKey = cfg.Bind("General", "CollapseKey", "F7", "Key to toggle collapsed/expanded mode (e.g. F7).");
+            CollapseKey = cfg.Bind("General", "CollapseKey", "F11", "Key to toggle collapsed/expanded mode (default F11 to avoid built-in F7 flight debug overlay).");
             Language = cfg.Bind("General", "Language", "Auto", "HUD language: Auto (follows game), EN, or ZH.");
 
             Anchor = cfg.Bind("Layout", "Anchor", "TopRight", "Corner anchor: TopRight, TopLeft, BottomRight, BottomLeft.");
