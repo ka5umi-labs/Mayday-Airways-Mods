@@ -1,8 +1,8 @@
 # Mayday Airways Mods (`ka5umi-labs`)
 
-Open-source client-side & co-op Quality-of-Life mod collection for **Mayday Airways** (Unity 6.3 / Mono), built with a **single-codebase dual-loader architecture** that compiles every mod for both **BepInEx 5** and **MelonLoader 0.7.3 (`Mayday-MOD-Manager`)** simultaneously.
+Client-side & co-op Quality-of-Life mod collection for **Mayday Airways** (Unity 6.3 / Mono), built with a **single-codebase dual-loader architecture** that compiles every mod for both **BepInEx 5** and **MelonLoader 0.7.3 (`Mayday-MOD-Manager`)** simultaneously.
 
-面向 **Mayday Airways（正式版 Unity 6.3 / Mono）** 的开源模组开发仓库，采用**一套核心源码 + 双加载器编译架构**，一次构建同时产出 **BepInEx 5 (`.zip`)** 与 **MelonLoader / Mayday-MOD-Manager (`.maydaymod` & `.zip`)** 安装包。
+面向 **Mayday Airways（正式版 Unity 6.3 / Mono）** 的模组开发仓库，采用**一套核心源码 + 双加载器编译架构**，一次构建同时产出 **BepInEx 5 (`.zip`)** 与 **MelonLoader / Mayday-MOD-Manager (`.maydaymod` & `.zip`)** 安装包。
 
 > Shared helpers (`src/Mayday.Common/`) are compiled directly into each mod assembly — **zero extra dependency DLLs for players**.
 
@@ -66,4 +66,4 @@ If your game is not installed at `F:\SteamLibrary\steamapps\common\Mayday Airway
 Please open an issue using the structured templates under the **[Issues](../../issues)** tab and attach relevant logs (`BepInEx/LogOutput.log` or `MelonLoader/Latest.log`).
 
 ## License
-[MIT](LICENSE)
+All Rights Reserved — see [LICENSE](LICENSE).
